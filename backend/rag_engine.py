@@ -117,7 +117,10 @@ class RAGEngine:
         
         try:
             from openai import OpenAI
-            client = OpenAI(api_key=settings.OPENAI_API_KEY)
+            client = OpenAI(
+                api_key=settings.OPENAI_API_KEY,
+                base_url=settings.OPENAI_API_BASE
+            )
             
             context = "\n\n".join([doc.content for doc in sources])
             
